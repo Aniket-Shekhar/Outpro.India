@@ -5,6 +5,7 @@ import compression from "compression";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
 import leadRoutes from "./routes/leadRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/leads", leadRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use((error, req, res, next) => {
   const message = process.env.NODE_ENV === "production" ? "Internal server error." : error.message;

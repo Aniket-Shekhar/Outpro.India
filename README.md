@@ -20,6 +20,8 @@ Premium, responsive, sales-driven corporate profile website with full-stack lead
 - Responsive layouts for mobile, tablet, and desktop
 - GA4 + Google Search Console ready
 - Optional integrations: Tawk.to/Crisp chat, HubSpot/Zoho CRM, Mailchimp
+- MongoDB admin management APIs with secure access
+- Next.js admin dashboard at `/admin` for lead/subscriber management
 
 ## Project Structure
 
@@ -47,6 +49,7 @@ HUBSPOT_ACCESS_TOKEN=
 ZOHO_WEBHOOK_URL=
 MAILCHIMP_API_KEY=
 MAILCHIMP_AUDIENCE_ID=
+ADMIN_API_KEY=change_this_admin_api_key
 ```
 
 ### Integration Notes
@@ -59,6 +62,19 @@ MAILCHIMP_AUDIENCE_ID=
 - HubSpot (optional): set `HUBSPOT_ACCESS_TOKEN` to push contact leads.
 - Zoho (optional): set `ZOHO_WEBHOOK_URL` to receive lead/newsletter payloads.
 - Mailchimp (optional): set `MAILCHIMP_API_KEY` + `MAILCHIMP_AUDIENCE_ID` to subscribe newsletter emails.
+- MongoDB admin APIs: set `ADMIN_API_KEY` and send it in `x-admin-key` header.
+
+### MongoDB Management APIs
+
+- `GET /api/admin/db/status` -> DB connection state + collection counts.
+- `GET /api/admin/leads?page=1&limit=10&search=` -> paginated/searchable lead records.
+- `GET /api/admin/subscribers?page=1&limit=20&search=` -> paginated/searchable newsletter records.
+
+### Admin Dashboard (Frontend)
+
+- Open `/admin` in the frontend app.
+- Enter `ADMIN_API_KEY` (sent via `x-admin-key` header).
+- View DB status, search/paginate leads, and search/paginate subscribers.
 
 ## Local Development
 
